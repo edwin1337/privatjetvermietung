@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEVUM AIR – Private Jet Charter</title>
+  <meta name="description" content="Privatjet-Charter auf höchstem Niveau. Diskrete Buchung, 24/7-Service, 847 Destinationen. AEVUM AIR – Ihre Zeit. Ihr Flugzeug. Ihre Regeln." />
+  <link rel="icon" type="image/x-icon" href="favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    :root {
+      --gold: #C8A96E;
+      --gold-dim: #8B7448;
+      --gold-subtle: rgba(200, 169, 110, 0.08);
+      --bg: #0B0B0D;
+      --surface: #101013;
+      --surface-2: #15151A;
+      --border: rgba(255, 255, 255, 0.06);
+      --border-gold: rgba(200, 169, 110, 0.18);
+      --text: #EAE7E1;
+      --text-muted: #6B6860;
+      --text-dim: #35332F;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* Grain — fixed, pointer-events-none, GPU layer */
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: 9990;
+      pointer-events: none;
+      opacity: 0.038;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      will-change: transform;
+    }
+
+    /* ── NAVIGATION ── */
+    #navbar {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 1000;
+      transition: background 0.45s ease, backdrop-filter 0.45s ease, border-color 0.45s ease;
+      border-bottom: 1px solid transparent;
+    }
+    #navbar.scrolled {
+      background: rgba(11, 11, 13, 0.82);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border-color: var(--border);
+    }
+    .nav-inner {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 2.5rem;
+      height: 72px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 1.05rem;
+      letter-spacing: 0.28em; color: var(--text);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--bg); background: var(--gold);
+      padding: 0.55rem 1.5rem; border-radius: 2px;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .nav-cta:hover { opacity: 0.86; }
+    .nav-cta:active { transform: scale(0.98) translateY(1px); }
+
+    /* ── HERO ── */
+    #hero {
+      min-height: 100dvh;
+      height: 100dvh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-image: url('hero.webp');
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+    }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to right, rgba(11,11,13,0.92) 0%, rgba(11,11,13,0.65) 55%, rgba(11,11,13,0.15) 100%),
+        linear-gradient(to top, rgba(11,11,13,0.7) 0%, transparent 40%);
+    }
+    .hero-content-col {
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 9rem 3.5rem 6rem 8vw;
+      position: relative; z-index: 2;
+      max-width: 700px;
+    }
+    .hero-label {
+      display: inline-flex; align-items: center; gap: 0.6rem;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2.25rem;
+    }
+    .hero-label::before {
+      content: ''; display: block;
+      width: 30px; height: 1px;
+      background: var(--gold); opacity: 0.55;
+    }
+    .hero-headline {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3rem, 5.5vw, 5.25rem);
+      line-height: 1.0; letter-spacing: -0.03em;
+      color: var(--text); margin-bottom: 1.75rem;
+    }
+    .hero-body {
+      font-size: 0.97rem; font-weight: 300;
+      line-height: 1.8; color: var(--text-muted);
+      max-width: 44ch; margin-bottom: 2.75rem;
+    }
+    .hero-actions {
+      display: flex; gap: 1.25rem; align-items: center;
+      margin-bottom: 4rem;
+    }
+    .btn-primary {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--bg); background: var(--gold);
+      padding: 0.9rem 2.1rem; border-radius: 2px;
+      text-decoration: none; display: inline-block;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-primary:active { transform: scale(0.98) translateY(1px); }
+    .btn-ghost {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+      transition: color 0.2s;
+    }
+    .btn-ghost:hover { color: var(--text); }
+    .btn-ghost::after { content: '→'; transition: transform 0.25s; }
+    .btn-ghost:hover::after { transform: translateX(5px); }
+    .hero-stats {
+      display: flex; gap: 2.75rem;
+      padding-top: 2.5rem;
+      border-top: 1px solid var(--border);
+    }
+    .hero-stat-num {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 1.55rem;
+      color: var(--text); letter-spacing: -0.02em;
+    }
+    .hero-stat-label {
+      display: block; font-size: 0.68rem;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.2rem;
+    }
+    .hero-visual-col { display: none; }
+
+    /* ── MARQUEE ── */
+    .marquee-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden; padding: 1.1rem 0;
+    }
+    .marquee-track {
+      display: flex; animation: marquee 30s linear infinite;
+      width: max-content;
+    }
+    .marquee-track:hover { animation-play-state: paused; }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 1.25rem;
+      padding: 0 1.75rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-muted); white-space: nowrap;
+    }
+    .marquee-dot {
+      width: 4px; height: 4px; border-radius: 50%;
+      background: var(--gold); opacity: 0.45; flex-shrink: 0;
+    }
+
+    /* ── FLEET ── */
+    #flotte { padding: 8rem 0; }
+    .section-header {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 8vw 5rem;
+    }
+    .section-label {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold);
+      display: flex; align-items: center; gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .section-label::before {
+      content: ''; width: 24px; height: 1px; background: var(--gold);
+    }
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      letter-spacing: -0.025em; line-height: 1.1;
+      color: var(--text); max-width: 20ch;
+    }
+    .fleet-item {
+      max-width: 1400px; margin: 0 auto;
+      padding: 4.5rem 8vw;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6rem; align-items: center;
+      border-top: 1px solid var(--border);
+    }
+    .fleet-item.reverse .fleet-item-img { order: 2; }
+    .fleet-item.reverse .fleet-item-content { order: 1; }
+    .fleet-item-img {
+      position: relative; aspect-ratio: 4/3;
+      overflow: hidden; border-radius: 3px;
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: transform;
+    }
+    .fleet-item-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fleet-item-img:hover img { transform: scale(1.045); }
+    .fleet-num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.62rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 0.85rem;
+    }
+    .fleet-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+      letter-spacing: -0.02em; color: var(--text);
+      margin-bottom: 0.4rem;
+    }
+    .fleet-category {
+      font-size: 0.7rem; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--gold);
+      margin-bottom: 1.5rem;
+    }
+    .fleet-desc {
+      font-size: 0.92rem; line-height: 1.85;
+      color: var(--text-muted); max-width: 44ch;
+      margin-bottom: 2.25rem;
+    }
+    .fleet-specs {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem; padding-top: 2rem;
+      border-top: 1px solid var(--border);
+    }
+    .spec-val {
+      display: block;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 1.05rem;
+      color: var(--text);
+    }
+    .spec-label {
+      display: block; font-size: 0.67rem;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-muted); margin-top: 0.25rem;
+    }
+
+    /* ── SERVICES ── */
+    #services {
+      padding: 8rem 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .bento-grid {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 8vw;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 1.5rem;
+    }
+    .bento-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px; padding: 2.5rem;
+      transition: border-color 0.3s;
+      position: relative; overflow: hidden;
+    }
+    .bento-card:hover { border-color: var(--border-gold); }
+    .bento-card.tall { grid-row: span 2; }
+    .bento-icon {
+      width: 40px; height: 40px;
+      margin-bottom: 1.75rem; color: var(--gold);
+    }
+    .bento-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 1.15rem;
+      color: var(--text); margin-bottom: 0.75rem;
+      letter-spacing: -0.01em;
+    }
+    .bento-card.tall .bento-title { font-size: 1.55rem; line-height: 1.2; }
+    .bento-desc {
+      font-size: 0.87rem; line-height: 1.8;
+      color: var(--text-muted); max-width: 40ch;
+    }
+
+    /* ── STATS ── */
+    #stats {
+      padding: 6rem 0;
+      border-top: 1px solid var(--border);
+    }
+    .stats-grid {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 8vw;
+      display: grid; grid-template-columns: repeat(4, 1fr);
+    }
+    .stat-cell {
+      padding: 2.5rem 2rem;
+      border-right: 1px solid var(--border);
+    }
+    .stat-cell:first-child { padding-left: 0; }
+    .stat-cell:last-child { border-right: none; padding-right: 0; }
+    .stat-big {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.75rem, 4.5vw, 4.25rem);
+      letter-spacing: -0.04em; line-height: 1;
+      color: var(--text); margin-bottom: 0.6rem;
+    }
+    .stat-big .acc { color: var(--gold); }
+    .stat-lbl {
+      font-size: 0.72rem; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--text-muted);
+    }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 8rem 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .t-grid {
+      max-width: 1400px; margin: 0 auto;
+      padding: 0 8vw;
+      display: grid; grid-template-columns: 3fr 2fr;
+      gap: 2rem; align-items: start;
+    }
+    .t-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 5px; padding: 3rem;
+    }
+    .t-card-sm { padding: 2rem; }
+    .t-side { display: flex; flex-direction: column; gap: 1.5rem; }
+    .stars { display: flex; gap: 3px; margin-bottom: 1.75rem; }
+    .star { color: var(--gold); font-size: 0.85rem; }
+    .t-quote {
+      font-size: 1.08rem; line-height: 1.85;
+      color: var(--text); font-weight: 300;
+      font-style: italic; margin-bottom: 2rem;
+    }
+    .t-card-sm .t-quote { font-size: 0.88rem; margin-bottom: 1.25rem; }
+    .t-name {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 600; font-size: 0.88rem; color: var(--text);
+    }
+    .t-role { font-size: 0.72rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* ── BOOKING ── */
+    #anfrage {
+      border-top: 1px solid var(--border);
+    }
+    .anfrage-inner {
+      max-width: 1400px; margin: 0 auto;
+      padding: 8rem 8vw;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 8rem; align-items: center;
+    }
+    .cta-headline {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 4.5vw, 4.25rem);
+      letter-spacing: -0.035em; line-height: 1.05;
+      color: var(--text); margin-bottom: 1.5rem;
+    }
+    .cta-body {
+      font-size: 0.93rem; line-height: 1.8;
+      color: var(--text-muted);
+    }
+    .form { display: flex; flex-direction: column; gap: 1.25rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.45rem; }
+    .form-label {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .form-input {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      padding: 0.78rem 1rem;
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.88rem; outline: none;
+      transition: border-color 0.2s;
+      appearance: none;
+    }
+    .form-input:focus { border-color: var(--gold-dim); }
+    .form-input::placeholder { color: var(--text-dim); }
+    .form-submit {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.75rem; font-weight: 600;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--bg); background: var(--gold);
+      border: none; padding: 0.9rem 2rem;
+      border-radius: 2px; cursor: pointer;
+      align-self: flex-start;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .form-submit:hover { opacity: 0.86; }
+    .form-submit:active { transform: scale(0.98) translateY(1px); }
+    .form-success {
+      display: none; font-size: 0.82rem;
+      color: var(--gold); margin-top: 0.25rem;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .footer-main {
+      max-width: 1400px; margin: 0 auto;
+      padding: 5rem 8vw 3.5rem;
+      display: grid;
+      grid-template-columns: 2.25fr 1fr 1fr 1fr;
+      gap: 4rem;
+    }
+    .f-brand {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700; font-size: 0.95rem;
+      letter-spacing: 0.28em; color: var(--text);
+      margin-bottom: 0.75rem;
+    }
+    .f-tagline {
+      font-size: 0.82rem; line-height: 1.7;
+      color: var(--text-muted); max-width: 28ch;
+      margin-bottom: 2rem;
+    }
+    .f-contact { font-size: 0.82rem; color: var(--text-muted); line-height: 1.8; }
+    .f-contact a { color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .f-contact a:hover { color: var(--gold); }
+    .f-col-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.65rem; font-weight: 600;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--text-dim); margin-bottom: 1.5rem;
+    }
+    .f-links { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; }
+    .f-links a { font-size: 0.83rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .f-links a:hover { color: var(--text); }
+    .footer-bottom {
+      max-width: 1400px; margin: 0 auto;
+      padding: 1.5rem 8vw;
+      border-top: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .f-legal { font-size: 0.72rem; color: var(--text-dim); }
+    .f-legal a { color: var(--text-dim); text-decoration: none; transition: color 0.2s; }
+    .f-legal a:hover { color: var(--text-muted); }
+    .f-legal-links { display: flex; gap: 1.5rem; }
+
+    /* ── VIDEO SECTION ── */
+    #brand-film {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+    }
+    .brand-film-inner {
+      position: relative;
+      aspect-ratio: 16/7;
+      overflow: hidden;
+    }
+    @media (max-width: 767px) {
+      .brand-film-inner { aspect-ratio: 16/9; }
+    }
+    .brand-film-video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-film-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background:
+        linear-gradient(to bottom, rgba(11,11,13,0.4) 0%, transparent 30%, transparent 60%, rgba(11,11,13,0.75) 100%),
+        linear-gradient(to right, rgba(11,11,13,0.3) 0%, transparent 50%);
+      pointer-events: none;
+    }
+    .brand-film-caption {
+      position: absolute;
+      bottom: 3rem; left: 8vw;
+      z-index: 2;
+      display: flex; align-items: flex-end;
+      justify-content: space-between;
+      right: 8vw;
+    }
+    .brand-film-label {
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.6rem;
+      display: flex; align-items: center; gap: 0.6rem;
+    }
+    .brand-film-label::before {
+      content: ''; display: block;
+      width: 22px; height: 1px;
+      background: var(--gold); opacity: 0.55;
+    }
+    .brand-film-title {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      letter-spacing: -0.025em; line-height: 1.1;
+      color: var(--text);
+    }
+    .brand-film-toggle {
+      flex-shrink: 0;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(200,169,110,0.35);
+      background: rgba(11,11,13,0.55);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+    }
+    .brand-film-toggle:hover {
+      border-color: var(--gold);
+      background: rgba(200,169,110,0.12);
+    }
+    .brand-film-toggle:active { transform: scale(0.95); }
+    .brand-film-toggle svg {
+      width: 18px; height: 18px;
+      color: var(--gold); flex-shrink: 0;
+    }
+    @media (max-width: 767px) {
+      .brand-film-caption { bottom: 1.5rem; left: 1.5rem; right: 1.5rem; }
+      .brand-film-title { font-size: 1.2rem; }
+    }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(26px);
+      transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    .stagger > * {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .stagger.visible > *:nth-child(1) { opacity: 1; transform: none; transition-delay: 0s; }
+    .stagger.visible > *:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.1s; }
+    .stagger.visible > *:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.2s; }
+    .stagger.visible > *:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.3s; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 767px) {
+      .nav-links { display: none; }
+      .nav-inner { padding: 0 1.5rem; }
+
+      .hero-content-col { padding: 7rem 1.5rem 3.5rem; }
+      .hero-stats { gap: 1.75rem; }
+
+      .section-header { padding: 0 1.5rem 3rem; }
+
+      .fleet-item,
+      .fleet-item.reverse {
+        grid-template-columns: 1fr;
+        gap: 2rem; padding: 3rem 1.5rem;
+      }
+      .fleet-item.reverse .fleet-item-img { order: 0; }
+      .fleet-item.reverse .fleet-item-content { order: 1; }
+
+      .bento-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
+      .bento-card.tall { grid-row: auto; }
+
+      .stats-grid { grid-template-columns: 1fr 1fr; padding: 0 1.5rem; }
+      .stat-cell { border-right: none; border-bottom: 1px solid var(--border); padding: 2rem 0; }
+      .stat-cell:last-child { border-bottom: none; }
+      .stat-cell:first-child { padding-left: 0; }
+
+      .t-grid { grid-template-columns: 1fr; padding: 0 1.5rem; }
+
+      .anfrage-inner { grid-template-columns: 1fr; padding: 5rem 1.5rem; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+
+      .footer-main { grid-template-columns: 1fr; padding: 3rem 1.5rem; gap: 2.5rem; }
+      .footer-bottom { flex-direction: column; gap: 1rem; padding: 1.5rem; text-align: center; }
+      .f-legal-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- Grain overlay -->
+<div class="grain" aria-hidden="true"></div>
+
+<!-- ── NAVIGATION ── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">AEVUM<span> AIR</span></a>
+    <ul class="nav-links">
+      <li><a href="#flotte">Flotte</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#stats">Zahlen</a></li>
+      <li><a href="#testimonials">Referenzen</a></li>
+    </ul>
+    <a href="#anfrage" class="nav-cta">Flug anfragen</a>
+  </div>
+</nav>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-overlay"></div>
+  <div class="hero-content-col">
+    <span class="hero-label">AOC-zertifiziert · 24/7 verfügbar</span>
+    <h1 class="hero-headline">Privatflüge,<br>nach Ihren<br>Bedingungen.</h1>
+    <p class="hero-body">
+      Von Hamburg nach Nizza in 2:10 h. Kein Check-in, kein Warten, kein Kompromiss.
+      AEVUM AIR stellt die europäische Luftfahrt neu vor.
+    </p>
+    <div class="hero-actions">
+      <a href="#anfrage" class="btn-primary">Flug anfragen</a>
+      <a href="#flotte" class="btn-ghost">Flotte entdecken</a>
+    </div>
+    <div class="hero-stats stagger">
+      <div>
+        <span class="hero-stat-num">847</span>
+        <span class="hero-stat-label">Destinationen</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">12+</span>
+        <span class="hero-stat-label">Jahre Erfahrung</span>
+      </div>
+      <div>
+        <span class="hero-stat-num">99.3%</span>
+        <span class="hero-stat-label">Pünktlichkeit</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── MARQUEE ── -->
+<div class="marquee-strip" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">Zürich <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Monaco <span class="marquee-dot"></span></span>
+    <span class="marquee-item">London <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dubai <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ibiza <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cannes <span class="marquee-dot"></span></span>
+    <span class="marquee-item">St. Moritz <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Oslo <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marbella <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Wien <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paris <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Mykonos <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Madrid <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nizza <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Genf <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tel Aviv <span class="marquee-dot"></span></span>
+    <!-- duplicate for seamless loop -->
+    <span class="marquee-item">Zürich <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Monaco <span class="marquee-dot"></span></span>
+    <span class="marquee-item">London <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Dubai <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Ibiza <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Cannes <span class="marquee-dot"></span></span>
+    <span class="marquee-item">St. Moritz <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Oslo <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Marbella <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Wien <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Paris <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Mykonos <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Madrid <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Nizza <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Genf <span class="marquee-dot"></span></span>
+    <span class="marquee-item">Tel Aviv <span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- ── BRAND FILM ── -->
+<section id="brand-film">
+  <div class="brand-film-inner">
+    <video
+      class="brand-film-video"
+      id="brandVideo"
+      src="9ab98b5202f17e27241d061f59f1a6e8_1774221809.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="metadata"
+    ></video>
+    <div class="brand-film-overlay" aria-hidden="true"></div>
+    <div class="brand-film-caption">
+      <div>
+        <p class="brand-film-label">Erleben Sie AEVUM AIR</p>
+        <h2 class="brand-film-title">Fliegen wie es sein sollte.</h2>
+      </div>
+      <button
+        class="brand-film-toggle"
+        id="videoToggle"
+        aria-label="Video pausieren"
+        title="Video pausieren"
+      >
+        <!-- Pause icon (shown while playing) -->
+        <svg id="iconPause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <rect x="5" y="3" width="4" height="18" rx="1"/>
+          <rect x="15" y="3" width="4" height="18" rx="1"/>
+        </svg>
+        <!-- Play icon (hidden while playing) -->
+        <svg id="iconPlay" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none">
+          <path d="M6 4l14 8-14 8V4z"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ── FLEET ── -->
+<section id="flotte">
+  <div class="section-header reveal">
+    <span class="section-label">Unsere Flotte</span>
+    <h2 class="section-title">Drei Klassen.<br>Ein Standard.</h2>
+  </div>
+
+  <div class="fleet-item reveal">
+    <div class="fleet-item-img">
+      <img src="jet-phenom300e.webp" alt="Embraer Phenom 300E" loading="lazy" />
+    </div>
+    <div class="fleet-item-content">
+      <p class="fleet-num">01 / 03</p>
+      <h3 class="fleet-name">Embraer<br>Phenom 300E</h3>
+      <p class="fleet-category">Leichtjet · Kurzstrecke</p>
+      <p class="fleet-desc">
+        Der meistverkaufte Leichtjet des letzten Jahrzehnts. Vollständig rekonfiguriertes Interieur,
+        Liegesitze auf Anfrage. Ideal für Städteverbindungen mit maximaler Flexibilität.
+      </p>
+      <div class="fleet-specs stagger">
+        <div>
+          <span class="spec-val">8</span>
+          <span class="spec-label">Passagiere</span>
+        </div>
+        <div>
+          <span class="spec-val">3.650 km</span>
+          <span class="spec-label">Reichweite</span>
+        </div>
+        <div>
+          <span class="spec-val">834 km/h</span>
+          <span class="spec-label">Reisegeschw.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fleet-item reverse reveal">
+    <div class="fleet-item-img">
+      <img src="jet-citation-xls.webp" alt="Cessna Citation XLS+" loading="lazy" />
+    </div>
+    <div class="fleet-item-content">
+      <p class="fleet-num">02 / 03</p>
+      <h3 class="fleet-name">Cessna<br>Citation XLS+</h3>
+      <p class="fleet-category">Mitteljet · Mittelstrecke</p>
+      <p class="fleet-desc">
+        Mittelklasse mit Oberklasse-Feeling. Vollliegen, Premium-Catering und
+        Satelliten-WLAN ab dem ersten Meter. Frankfurt–Marrakesch ohne Zwischenstopp.
+      </p>
+      <div class="fleet-specs stagger">
+        <div>
+          <span class="spec-val">9</span>
+          <span class="spec-label">Passagiere</span>
+        </div>
+        <div>
+          <span class="spec-val">4.260 km</span>
+          <span class="spec-label">Reichweite</span>
+        </div>
+        <div>
+          <span class="spec-val">815 km/h</span>
+          <span class="spec-label">Reisegeschw.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fleet-item reveal">
+    <div class="fleet-item-img">
+      <img src="jet-gulfstream-g550.webp" alt="Gulfstream G550" loading="lazy" />
+    </div>
+    <div class="fleet-item-content">
+      <p class="fleet-num">03 / 03</p>
+      <h3 class="fleet-name">Gulfstream<br>G550</h3>
+      <p class="fleet-category">Großraumjet · Weitstrecke</p>
+      <p class="fleet-desc">
+        Non-Stop von Frankfurt nach New York. Der G550 setzt den Maßstab
+        für transatlantische Charter-Flüge — bis zu 16 Passagiere, maximale Privatsphäre.
+      </p>
+      <div class="fleet-specs stagger">
+        <div>
+          <span class="spec-val">16</span>
+          <span class="spec-label">Passagiere</span>
+        </div>
+        <div>
+          <span class="spec-val">12.500 km</span>
+          <span class="spec-label">Reichweite</span>
+        </div>
+        <div>
+          <span class="spec-val">956 km/h</span>
+          <span class="spec-label">Reisegeschw.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICES ── -->
+<section id="services">
+  <div class="section-header reveal" style="padding-top: 0;">
+    <span class="section-label">Services</span>
+    <h2 class="section-title">Alles aus<br>einer Hand.</h2>
+  </div>
+  <div class="bento-grid">
+    <div class="bento-card tall reveal">
+      <svg class="bento-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10"/>
+        <polyline points="12 6 12 12 16 14"/>
+      </svg>
+      <h3 class="bento-title">24/7 Charter-<br>Koordination</h3>
+      <p class="bento-desc">
+        Unser Operationscenter ist rund um die Uhr besetzt.
+        Last-Minute-Buchungen bis 90 Minuten vor Abflug sind Standard —
+        nicht die Ausnahme. Direkter Ansprechpartner, keine Warteschleifen.
+      </p>
+    </div>
+    <div class="bento-card reveal">
+      <svg class="bento-icon" style="width:34px;height:34px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+      </svg>
+      <h3 class="bento-title">Empty Leg Deals</h3>
+      <p class="bento-desc">Günstige Leerflüge auf festen Routen. Bis zu 73% unter dem regulären Charter-Preis.</p>
+    </div>
+    <div class="bento-card reveal">
+      <svg class="bento-icon" style="width:34px;height:34px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+        <circle cx="9" cy="7" r="4"/>
+        <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+      </svg>
+      <h3 class="bento-title">Gruppen-Charter</h3>
+      <p class="bento-desc">Für Unternehmensdelegationen, Incentive-Reisen und exklusive Gruppenflüge bis 16 Personen.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── STATS ── -->
+<section id="stats">
+  <div class="stats-grid stagger">
+    <div class="stat-cell">
+      <div class="stat-big"><span class="counter" data-target="3200">0</span><span class="acc">+</span></div>
+      <div class="stat-lbl">Flüge pro Jahr</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-big"><span class="counter" data-target="847">0</span></div>
+      <div class="stat-lbl">Destinationen weltweit</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-big"><span class="counter" data-target="12">0</span><span class="acc">+</span></div>
+      <div class="stat-lbl">Jahre Erfahrung</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-big"><span class="counter" data-target="99">0</span><span class="acc">.3%</span></div>
+      <div class="stat-lbl">Pünktlichkeitsrate</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TESTIMONIALS ── -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <span class="section-label">Referenzen</span>
+    <h2 class="section-title">Was unsere<br>Passagiere sagen.</h2>
+  </div>
+  <div class="t-grid">
+    <div class="t-card reveal">
+      <div class="stars">
+        <span class="star">★</span><span class="star">★</span>
+        <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+      </div>
+      <blockquote class="t-quote">
+        "Wir fliegen AEVUM seit vier Jahren. Kein Anruf blieb unbeantwortet, kein Flug verpasst —
+        selbst bei Last-Minute-Buchungen 90 Minuten vor Abflug. Das ist der Standard,
+        den wir für unsere Geschäftsreisen brauchen."
+      </blockquote>
+      <div class="t-name">Valentin Körner</div>
+      <div class="t-role">Geschäftsführer, Körner Industries AG</div>
+    </div>
+    <div class="t-side">
+      <div class="t-card t-card-sm reveal">
+        <div class="stars" style="margin-bottom:1.1rem;">
+          <span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <blockquote class="t-quote">
+          "Den Unterschied spürt man beim ersten Boarding. Keine Schlangen, keine Fragen —
+          nur ein Tee, der schon auf Sie wartet."
+        </blockquote>
+        <div class="t-name">Dr. Isabelle Hausberg</div>
+        <div class="t-role">Unternehmensberaterin, Frankfurt</div>
+      </div>
+      <div class="t-card t-card-sm reveal">
+        <div class="stars" style="margin-bottom:1.1rem;">
+          <span class="star">★</span><span class="star">★</span>
+          <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+        </div>
+        <blockquote class="t-quote">
+          "Für unsere jährliche Investorentour buchen wir ausschließlich AEVUM.
+          Diskret, pünktlich, makellos."
+        </blockquote>
+        <div class="t-name">Markus Treißler</div>
+        <div class="t-role">Partner, Treißler Capital, München</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BOOKING ── -->
+<section id="anfrage">
+  <div class="anfrage-inner">
+    <div class="reveal">
+      <h2 class="cta-headline">Bereit<br>abzuheben?</h2>
+      <p class="cta-body">
+        Teilen Sie uns Ihre Reisedaten mit. Unser Team meldet sich
+        innerhalb von 47 Minuten mit einem verbindlichen Angebot.
+      </p>
+    </div>
+    <form class="form reveal" id="bookingForm" name="booking" netlify netlify-honeypot="bot-field">
+      <input type="hidden" name="form-name" value="booking" />
+      <p style="display:none"><input name="bot-field" /></p>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="from">Abflugort</label>
+          <input class="form-input" type="text" id="from" name="abflugort" placeholder="Frankfurt, FRA" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="to">Zielort</label>
+          <input class="form-input" type="text" id="to" name="zielort" placeholder="Nizza, NCE" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="date">Datum</label>
+          <input class="form-input" type="date" id="date" name="datum" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="pax">Passagiere</label>
+          <input class="form-input" type="number" id="pax" name="passagiere" min="1" max="16" placeholder="4" required />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="email">E-Mail-Adresse</label>
+        <input class="form-input" type="email" id="email" name="email" placeholder="vorname.nachname@unternehmen.de" required />
+      </div>
+      <button type="submit" class="form-submit">Anfrage absenden</button>
+      <p class="form-success" id="formSuccess">Vielen Dank. Wir melden uns innerhalb von 47 Minuten.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-main">
+    <div>
+      <div class="f-brand">AEVUM AIR</div>
+      <p class="f-tagline">Ihre Zeit. Ihr Flugzeug. Ihre Regeln.<br>Privatjet-Charter auf höchstem Niveau.</p>
+      <div class="f-contact">
+        <p>Flughafenstraße 23<br>60549 Frankfurt am Main</p>
+        <p style="margin-top:0.75rem;">
+          <a href="tel:+4969471283000">+49 69 4712 8300</a><br>
+          <a href="mailto:charter@aevumair.de">charter@aevumair.de</a>
+        </p>
+      </div>
+    </div>
+    <div>
+      <p class="f-col-title">Flotte</p>
+      <ul class="f-links">
+        <li><a href="#flotte">Phenom 300E</a></li>
+        <li><a href="#flotte">Citation XLS+</a></li>
+        <li><a href="#flotte">Gulfstream G550</a></li>
+        <li><a href="#anfrage">Flug anfragen</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Services</p>
+      <ul class="f-links">
+        <li><a href="#services">Charter-Koordination</a></li>
+        <li><a href="#services">Empty Leg Deals</a></li>
+        <li><a href="#services">Gruppen-Charter</a></li>
+        <li><a href="#services">Cargo-Charter</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="f-col-title">Unternehmen</p>
+      <ul class="f-links">
+        <li><a href="#">Über AEVUM AIR</a></li>
+        <li><a href="#">Sicherheitsstandards</a></li>
+        <li><a href="#">Karriere</a></li>
+        <li><a href="#">Presse</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="f-legal">© 2026 AEVUM AIR GmbH. Alle Rechte vorbehalten.</span>
+    <div class="f-legal-links">
+      <a href="#" class="f-legal">Impressum</a>
+      <a href="#" class="f-legal">Datenschutz</a>
+      <a href="#" class="f-legal">AGB</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Video play/pause toggle
+  const brandVideo = document.getElementById('brandVideo');
+  const videoToggle = document.getElementById('videoToggle');
+  const iconPause = document.getElementById('iconPause');
+  const iconPlay = document.getElementById('iconPlay');
+
+  videoToggle.addEventListener('click', () => {
+    if (brandVideo.paused) {
+      brandVideo.play();
+      iconPause.style.display = '';
+      iconPlay.style.display = 'none';
+      videoToggle.setAttribute('aria-label', 'Video pausieren');
+      videoToggle.setAttribute('title', 'Video pausieren');
+    } else {
+      brandVideo.pause();
+      iconPause.style.display = 'none';
+      iconPlay.style.display = '';
+      videoToggle.setAttribute('aria-label', 'Video abspielen');
+      videoToggle.setAttribute('title', 'Video abspielen');
+    }
+  });
+
+  // Navbar scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -50px 0px' });
+
+  document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+  // Counter animation
+  const counterObs = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 1800;
+      const start = performance.now();
+      const tick = (now) => {
+        const p = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target).toLocaleString('de-DE');
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+      counterObs.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+
+  document.querySelectorAll('.counter').forEach(el => counterObs.observe(el));
+
+  // Fleet image 3D tilt
+  document.querySelectorAll('.fleet-item-img').forEach(card => {
+    card.addEventListener('mouseenter', () => {
+      card.style.transition = 'transform 0.1s ease';
+    });
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - 0.5;
+      const y = (e.clientY - r.top) / r.height - 0.5;
+      card.style.transform = `perspective(1000px) rotateY(${x * 7}deg) rotateX(${-y * 7}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transition = 'transform 0.65s cubic-bezier(0.16, 1, 0.3, 1)';
+      card.style.transform = 'perspective(1000px) rotateY(0deg) rotateX(0deg)';
+    });
+  });
+
+  // Form submit
+  document.getElementById('bookingForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const btn = form.querySelector('.form-submit');
+    btn.disabled = true;
+    btn.textContent = 'Wird gesendet…';
+    fetch('/', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: new URLSearchParams(new FormData(form)).toString()
+    })
+    .then(() => {
+      document.getElementById('formSuccess').style.display = 'block';
+      form.querySelectorAll('input').forEach(i => i.value = '');
+      btn.textContent = 'Anfrage absenden';
+      btn.disabled = false;
+    })
+    .catch(() => {
+      btn.textContent = 'Fehler – bitte erneut versuchen';
+      btn.disabled = false;
+    });
+  });
+</script>
+</body>
+</html>
